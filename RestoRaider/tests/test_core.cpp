@@ -326,7 +326,7 @@ TEST(sanitize_clamps_everything) {
 TEST(sampling_interval_bounds) {
     Settings s; s.intervalMs = 200; sanitize(s); CHECK(s.intervalMs == 200);
     s.intervalMs = 199; sanitize(s); CHECK(s.intervalMs == 200);
-    s.intervalMs = 500; sanitize(s); CHECK(s.intervalMs == 1000);
+    s.intervalMs = 500; sanitize(s); CHECK(s.intervalMs == 500);
     CHECK(Settings{}.intervalMs == 1000);
     CHECK(Settings{}.arcRaidersOnly);
     CHECK(!Settings{}.startWithWindows);

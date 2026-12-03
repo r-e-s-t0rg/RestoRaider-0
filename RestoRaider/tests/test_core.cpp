@@ -215,14 +215,14 @@ TEST(smoothing_asymmetric_deadband_and_outdoor_stability) {
     Engine e(s);
 
     // 1. Start outdoors at brightness 140
-    int out140[5] = {140,140,140,140,140};
+    int out140[5] = {88,88,88,88,88};
     auto r0 = e.process(out140);
     CHECK(r0.applyNeeded);
     e.notifyApplied(r0.target);
 
     // 2. Outdoor camera pan jitter within +/- 5 luma (inside deadband=6) -> zero updates
     for (int step = 0; step < 30; ++step) {
-        int v = (step % 2 == 0) ? 136 : 144;
+        int v = (step % 2 == 0) ? 84 : 92;
         int jitter[5] = {v, v, v, v, v};
         auto rj = e.process(jitter);
         CHECK(!rj.applyNeeded);

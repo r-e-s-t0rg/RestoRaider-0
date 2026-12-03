@@ -26,5 +26,6 @@ if(WIN32)
     set_property(TARGET RestoRaider test_core PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")  # static CRT: no redistributable needed
     target_compile_options(RestoRaider PRIVATE /W4 /permissive-)
     target_compile_options(test_core PRIVATE /W4)
+    target_link_options(RestoRaider PRIVATE /MANIFEST:NO)
   endif()
 endif()
